@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+reports/scan_report_*.html
+reports/scan_report_*.json
+reports/scan_report_*.csv
+logs/monitor.log
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

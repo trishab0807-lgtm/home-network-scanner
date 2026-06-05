@@ -1,0 +1,8 @@
+IP,Hostname,Port,Service,CVE,CVSS,Severity,Description,Fix,Risk_Score,Risk_Level
+192.168.1.1,router.home,23,telnet,CVE-1999-0619,9.8,CRITICAL,Telnet transmits all data in cleartext,Disable Telnet; use SSH,17,CRITICAL
+192.168.1.1,router.home,1900,upnp,CVE-2020-12695,7.5,HIGH,UPnP SUBSCRIBE callback SSRF + DDoS,Disable UPnP on router,17,CRITICAL
+192.168.1.5,iPhone.local,,—,NONE,0,SAFE,No vulnerabilities detected,N/A,0,SAFE
+192.168.1.14,DESKTOP-TRS21,3389,rdp,CVE-2019-0708,9.8,CRITICAL,BlueKeep — pre-auth wormable RCE,Apply MS19-0708; disable RDP,20,CRITICAL
+192.168.1.14,DESKTOP-TRS21,445,microsoft-ds,CVE-2017-0144,9.3,CRITICAL,EternalBlue — WannaCry SMBv1 RCE,Disable SMBv1; apply MS17-010,20,CRITICAL
+192.168.1.22,smart-tv.local,8080,http-alt,CVE-2020-9484,7.5,HIGH,Tomcat deserialization RCE,Upgrade Tomcat,7,HIGH
+192.168.1.45,alexa.local,443,https,CVE-2021-3449,7.4,HIGH,OpenSSL NULL deref,Upgrade OpenSSL,7,HIGH

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "tool": "Home Network Scanner v2.1.0",
+    "network": "192.168.1.0/24",
+    "scan_date": "2024-11-15T14:38:22.413871",
+    "total_hosts": 5,
+    "total_vulns": 7
+  },
+  "hosts": [
+    {
+      "ip": "192.168.1.1",
+      "hostname": "router.home",
+      "scan_time": "2024-11-15T14:38:24.001234",
+      "open_ports": [
+        {"port": 23,   "state": "open", "service": "telnet",                 "banner": ""},
+        {"port": 80,   "state": "open", "service": "http (Apache/2.4.41)",   "banner": "Server: Apache/2.4.41"},
+        {"port": 443,  "state": "open", "service": "https",                  "banner": ""},
+        {"port": 1900, "state": "open", "service": "upnp",                   "banner": ""}
+      ],
+      "vulnerabilities": [
+        {
+          "cve":          "CVE-1999-0619",
+          "cvss":         9.8,
+          "severity":     "CRITICAL",
+          "service":      "Telnet",
+          "desc":         "Telnet transmits all data including credentials in cleartext",
+          "fix":          "Disable Telnet immediately; use SSH",
+          "port":         23,
+          "port_service": "telnet"
+        },
+        {
+          "cve":          "CVE-2020-12695",
+          "cvss":         7.5,
+          "severity":     "HIGH",
+          "service":      "UPnP (CallStranger)",
+          "desc":         "UPnP SUBSCRIBE callback enables SSRF and DDoS amplification",
+          "fix":          "Disable UPnP on router; block port 1900 at firewall",
+          "port":         1900,
+          "port_service": "upnp"
+        }
+      ],
+      "risk_score": {
+        "score": 17,
+        "level": "CRITICAL",
+        "CRITICAL": 1,
+        "HIGH": 1,
+        "MEDIUM": 0,
+        "LOW": 0
+      }
+    },
+    {
+      "ip": "192.168.1.5",
+      "hostname": "iPhone.local",
+      "scan_time": "2024-11-15T14:38:26.112345",
+      "open_ports": [
+        {"port": 80,  "state": "open", "service": "http",  "banner": ""},
+        {"port": 443, "state": "open", "service": "https", "banner": ""}
+      ],
+      "vulnerabilities": [],
+      "risk_score": {
+        "score": 0, "level": "SAFE",
+        "CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0
+      }
+    },
+    {
+      "ip": "192.168.1.14",
+      "hostname": "DESKTOP-TRS21",
+      "scan_time": "2024-11-15T14:38:28.223456",
+      "open_ports": [
+        {"port": 135,  "state": "open", "service": "msrpc",        "banner": ""},
+        {"port": 445,  "state": "open", "service": "microsoft-ds", "banner": ""},
+        {"port": 3389, "state": "open", "service": "rdp",          "banner": ""}
+      ],
+      "vulnerabilities": [
+        {
+          "cve":          "CVE-2019-0708",
+          "cvss":         9.8,
+          "severity":     "CRITICAL",
+          "service":      "RDP (BlueKeep)",
+          "desc":         "Pre-auth RCE in Remote Desktop Services — wormable",
+          "fix":          "Apply MS19-0708; disable RDP if unused; use VPN+RDP",
+          "port":         3389,
+          "port_service": "rdp"
+        },
+        {
+          "cve":          "CVE-2017-0144",
+          "cvss":         9.3,
+          "severity":     "CRITICAL",
+          "service":      "SMB (EternalBlue)",
+          "desc":         "SMBv1 RCE exploited by WannaCry ransomware",
+          "fix":          "Disable SMBv1; apply MS17-010; block port 445 at firewall",
+          "port":         445,
+          "port_service": "microsoft-ds"
+        }
+      ],
+      "risk_score": {
+        "score": 20, "level": "CRITICAL",
+        "CRITICAL": 2, "HIGH": 0, "MEDIUM": 0, "LOW": 0
+      }
+    }
+  ]
+}

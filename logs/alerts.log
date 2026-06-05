@@ -1,0 +1,16 @@
+[2024-11-15 14:40:00] [INFO]  Monitor started — watching 192.168.1.0/24 every 300s
+[2024-11-15 14:40:18] [OK]    Baseline established — 5 hosts, monitoring started
+[2024-11-15 14:40:18] [OK]    Baseline host: 192.168.1.1  (router.home)   — ports: [23, 80, 443, 1900]
+[2024-11-15 14:40:18] [OK]    Baseline host: 192.168.1.5  (iPhone.local)  — ports: [80, 443]
+[2024-11-15 14:40:18] [OK]    Baseline host: 192.168.1.14 (DESKTOP-TRS21) — ports: [135, 445, 3389]
+[2024-11-15 14:40:18] [OK]    Baseline host: 192.168.1.22 (smart-tv.local)— ports: [80, 8080]
+[2024-11-15 14:40:18] [OK]    Baseline host: 192.168.1.45 (alexa.local)   — ports: [80, 443]
+[2024-11-15 14:40:18] [OK]    Scan #1 complete — 5 hosts active
+[2024-11-15 14:45:38] [OK]    Scan #2 complete — 5 hosts active
+[2024-11-15 14:51:02] [ALERT] NEW DEVICE detected: 192.168.1.87 (unknown) — open ports: [22, 80]
+[2024-11-15 14:51:04] [ALERT] NEW PORTS on 192.168.1.14: {6379} — possible new service or compromise!
+[2024-11-15 14:51:06] [WARN]  Host OFFLINE: 192.168.1.22 (smart-tv.local)
+[2024-11-15 14:51:06] [OK]    Scan #3 complete — 5 hosts active
+[2024-11-15 15:45:17] [ALERT] NEW DEVICE detected: 192.168.1.103 (android-bf3a2c) — open ports: [80]
+[2024-11-15 16:10:44] [WARN]  Ports CLOSED on 192.168.1.1: {1900} — service stopped
+[2024-11-15 18:22:09] [ALERT] NEW PORTS on 192.168.1.1: {8080} — possible new service or compromise!
